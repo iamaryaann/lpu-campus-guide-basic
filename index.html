@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" id="meta-theme-color" content="#f7f6f1">
+  <meta name="description" content="Student guide to Lovely Professional University (LPU) campus directions, live hostel dining hours, weekly menus, 2026–27 fee estimator, and student mess reviews.">
+  <title>LPU Campus Guide — Hostels, Dining, Reviews &amp; Directions (2026–27)</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <!-- ==================== 1. STICKY NAVBAR ==================== -->
+  <header class="topbar">
+    <div class="wrap nav">
+      <a href="#top" class="brand" aria-label="LPU Campus Guide home">
+        <span class="brand-mark">LPU</span>
+        <span>
+          Campus Guide
+          <small>Hostels · Dining · Directions</small>
+        </span>
+      </a>
+
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#map" class="nav-item">Campus map</a>
+        <a href="#blocks" class="nav-item">Blocks</a>
+        <a href="#mess" class="nav-item">Dining</a>
+        <a href="#menu" class="nav-item">Menu</a>
+        <a href="#plans" class="nav-item">Fees</a>
+        <a href="#reviews" class="nav-item">Reviews</a>
+        <a href="#checklist" class="nav-item">Checklist</a>
+        <a href="#faq" class="nav-item">FAQs</a>
+        <a href="admin.html" class="admin-pill">Admin Panel</a>
+        <a href="https://www.lpu.in/student-services/residence.php" target="_blank" rel="noreferrer" class="btn-pill">Official LPU ↗</a>
+      </nav>
+
+      <div class="nav-right">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO & LIVE STATUS ==================== -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              LPU Student Information · 2026–27
+            </div>
+            <h1>Your guide to LPU.<br>Campus, hostels and dining.</h1>
+            <p class="hero-desc">
+              Plan your arrival on NH-44, check live hostel mess hours, explore regional weekly menus, estimate 2026–27 fees, and read real student mess reviews.
+            </p>
+            <div class="hero-actions">
+              <a href="#mess" class="btn-pill">Explore dining ↓</a>
+              <a href="#plans" class="btn-pill ghost">Fee estimator</a>
+              <a href="#reviews" class="btn-pill ghost">Student reviews</a>
+            </div>
+            <div class="hero-meta">
+              <span>Phagwara, Punjab</span>
+              <span>·</span>
+              <span>2026–27 rates</span>
+              <span>·</span>
+              <span class="status-badge">● Browser Storage Ready</span>
+            </div>
+          </div>
+
+          <!-- Right Visual Card with Campus SVG & Live IST Mess Status -->
+          <div class="hero-visual">
+            <svg class="hero-illustration" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M-20 110 C120 40, 290 50, 520 120" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
+              <path d="M-20 155 C140 85, 320 90, 520 165" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+              <!-- Left Campus Building -->
+              <rect x="44" y="165" width="128" height="120" rx="14" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.28)" />
+              <rect x="62" y="185" width="92" height="72" rx="6" fill="rgba(255,255,255,0.12)" />
+              <!-- Right Tall Building -->
+              <rect x="206" y="128" width="166" height="162" rx="16" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.32)" />
+              <rect x="228" y="152" width="122" height="86" rx="8" fill="rgba(255,255,255,0.16)" />
+              <!-- Arch Gate -->
+              <path d="M268 290 V252 C268 238, 308 238, 308 252 V290 Z" fill="#0f2920" />
+              <!-- Trees -->
+              <circle cx="32" cy="248" r="24" fill="#639a5d" />
+              <rect x="30" y="256" width="4" height="30" fill="#2c4f2b" />
+              <circle cx="430" cy="242" r="28" fill="#639a5d" />
+              <rect x="428" y="254" width="4" height="32" fill="#2c4f2b" />
+              <!-- Ground -->
+              <rect x="0" y="286" width="500" height="120" fill="#0d261d" />
+            </svg>
+
+            <div class="hero-live-card">
+              <div class="live-pill closed" id="hero-live-pill">
+                <span class="live-dot"></span>
+                <span id="hero-live-status">Checking IST time…</span>
+              </div>
+              <h3 id="hero-meal-title">Loading schedule…</h3>
+              <p id="hero-meal-sub">Calculating next hostel mess window</p>
+              <div class="slot-pills">
+                <div class="slot-pill" data-slot="breakfast">BF</div>
+                <div class="slot-pill" data-slot="lunch">LU</div>
+                <div class="slot-pill" data-slot="snacks">SN</div>
+                <div class="slot-pill" data-slot="dinner">DN</div>
+              </div>
+            </div>
+
+            <div class="hero-caption">
+              <small>Lovely Professional University</small>
+              <strong>Campus life, clearly explained.</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Quick-Jump Cards -->
+        <div class="quick-strip">
+          <a href="#map" class="quick-card">
+            <div class="quick-icon">📍</div>
+            <div>
+              <strong>Campus location</strong>
+              <span>NH-44 route &amp; rail distances</span>
+            </div>
+          </a>
+          <a href="#mess" class="quick-card">
+            <div class="quick-icon">🕒</div>
+            <div>
+              <strong>Dining hours</strong>
+              <span>Live IST mess schedule</span>
+            </div>
+          </a>
+          <a href="#plans" class="quick-card">
+            <div class="quick-icon">🧮</div>
+            <div>
+              <strong>Meal plans &amp; fees</strong>
+              <span>2026–27 session estimator</span>
+            </div>
+          </a>
+          <a href="#reviews" class="quick-card">
+            <div class="quick-icon">★</div>
+            <div>
+              <strong>Student reviews</strong>
+              <span>Live student ratings &amp; feedback</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CAMPUS LOCATION & MAP ==================== -->
+    <section class="section" id="map">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Campus location</div>
+            <h2>Find your way<br>to LPU.</h2>
+          </div>
+          <p class="lead">
+            Lovely Professional University sits directly on the Jalandhar–Delhi Grand Trunk Road (NH-44) in Phagwara, well connected by rail and highway buses.
+          </p>
+        </div>
+
+        <div class="map-grid">
+          <div class="card">
+            <h3 style="margin:0 0 4px;">Locate the campus</h3>
+            <p style="margin:0;color:var(--muted);font-size:13.5px;">
+              Copy the official address or check travel times from nearby railway stations and airports before you arrive.
+            </p>
+
+            <div class="address-box">
+              <div>
+                <strong>Lovely Professional University</strong>
+                <p>Jalandhar–Delhi G.T. Road (NH-44)<br>Phagwara, Punjab 144411, India</p>
+              </div>
+              <button type="button" id="copy-address-btn" class="btn-pill ghost">Copy address</button>
+            </div>
+
+            <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);">
+              Distance from arrival hubs
+            </div>
+
+            <div class="transit-tabs">
+              <button type="button" class="chip-btn transit-tab active" data-hub="pgw">Phagwara Jn</button>
+              <button type="button" class="chip-btn transit-tab" data-hub="jrc">Jalandhar Cantt</button>
+              <button type="button" class="chip-btn transit-tab" data-hub="juc">Jalandhar City</button>
+              <button type="button" class="chip-btn transit-tab" data-hub="air">Airports</button>
+            </div>
+
+            <div class="transit-result">
+              <strong id="transit-dist">~7 km · 12–15 min</strong>
+              <p id="transit-note">Direct autos &amp; cabs outside Phagwara Railway Station right to LPU Main Gate.</p>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=Lovely+Professional+University,+Phagwara,+Punjab" target="_blank" rel="noreferrer" class="btn-pill">Get directions ↗</a>
+              <a href="https://www.lpu.in/contact-us/" target="_blank" rel="noreferrer" class="btn-pill ghost">Official contact ↗</a>
+            </div>
+          </div>
+
+          <div class="map-frame-wrap">
+            <iframe
+              class="map-frame"
+              title="Lovely Professional University Campus Map"
+              loading="lazy"
+              src="https://maps.google.com/maps?q=Lovely%20Professional%20University,%20Phagwara,%20Punjab&t=&z=14&ie=UTF8&iwloc=&output=embed">
+            </iframe>
+            <div class="map-footer-bar">NH-44 · Phagwara–Jalandhar Highway</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CAMPUS BLOCK FINDER ==================== -->
+    <section class="section" id="blocks">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Campus navigation · Block 1 to 57</div>
+            <h2>Find any block,<br>mall or hostel fast.</h2>
+          </div>
+          <p class="lead">
+            LPU spans 600+ acres. Search by block number, course, hostel, or landmark to see the nearest gate, walking minutes, and ₹10 E-rickshaw route.
+          </p>
+        </div>
+
+        <div class="blocks-toolbar">
+          <div class="search-box">
+            <input type="search" id="block-search-input" placeholder="Search 'Block 34', 'CSE', 'Uni Mall', 'Hospital', 'BH-1', 'UMS'…">
+            <button type="button" id="block-search-clear" class="search-clear" title="Clear search">✕</button>
+          </div>
+          <div class="filter-row">
+            <button type="button" class="chip-btn active" data-block-cat="all">All zones</button>
+            <button type="button" class="chip-btn" data-block-cat="Academic">Academic</button>
+            <button type="button" class="chip-btn" data-block-cat="Hostels">Hostels</button>
+            <button type="button" class="chip-btn" data-block-cat="Admin">Admission / Admin</button>
+            <button type="button" class="chip-btn" data-block-cat="Food & Retail">Mall &amp; Food</button>
+            <button type="button" class="chip-btn" data-block-cat="Medical">Hospital</button>
+            <button type="button" class="chip-btn" data-block-cat="Landmarks">Arenas &amp; Sports</button>
+          </div>
+        </div>
+
+        <div class="blocks-grid" id="blocks-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. HOSTEL DINING HOURS ==================== -->
+    <section class="section" id="mess">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Hostel dining</div>
+            <h2>Meal times at<br>a glance.</h2>
+          </div>
+          <p class="lead">
+            Published operational hours on LPU’s food-services page. Cards highlight the active or upcoming slot automatically in Indian Standard Time (IST).
+          </p>
+        </div>
+
+        <div class="meal-grid" id="meal-grid">
+          <article class="meal-card" data-meal-card="breakfast">
+            <span class="meal-badge">Daily</span>
+            <h3>Breakfast</h3>
+            <div class="meal-time">7:15 – 9:30 AM</div>
+            <p>Parantha, idli/poha, stuffed toast, curd, tea &amp; milk</p>
+          </article>
+
+          <article class="meal-card" data-meal-card="lunch">
+            <span class="meal-badge">Daily</span>
+            <h3>Lunch</h3>
+            <div class="meal-time">11:15 AM – 3:00 PM</div>
+            <p>Rajmah/dal, seasonal subzi, raita, rice &amp; hot chapati</p>
+          </article>
+
+          <article class="meal-card" data-meal-card="snacks">
+            <span class="meal-badge">Daily</span>
+            <h3>Tea &amp; snacks</h3>
+            <div class="meal-time">5:00 – 6:00 PM</div>
+            <p>Masala tea or coffee with rotating hot evening snacks</p>
+          </article>
+
+          <article class="meal-card" data-meal-card="dinner">
+            <span class="meal-badge">Daily</span>
+            <h3>Dinner</h3>
+            <div class="meal-time">7:00 – 9:00 PM</div>
+            <p>Dal, paneer/seasonal veg, chapati, rice, salad &amp; dessert</p>
+          </article>
+        </div>
+
+        <div class="note-banner">
+          <strong>Schedule note:</strong> Published food-services hours are shown above. Exact opening windows on Sundays, holidays, or specific boys/girls hostels can shift by 15–30 minutes—follow your hostel notice board or LPU Touch app.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. WEEKLY MENU & LIVE MEAL POLL ==================== -->
+    <section class="section" id="menu">
+      <div class="wrap">
+        <div class="menu-layout">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Menu overview · Weekly Guide</div>
+            <h2 style="font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.035em;margin:10px 0 12px;">
+              A varied menu across the week.
+            </h2>
+            <p style="color:var(--muted);font-size:15px;">
+              Powered by structured JavaScript data and editable anytime from the Admin Panel using browser <code>localStorage</code> without touching HTML.
+            </p>
+            <div class="feature-pills">
+              <span class="feature-pill">100% Vegetarian Campus</span>
+              <span class="feature-pill">Automated Roti</span>
+              <span class="feature-pill">Regional Cuisines</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="menu-top-bar">
+              <div>
+                <h3 style="margin:0;">Sample weekly menu explorer</h3>
+                <small style="color:var(--muted);">Switch cuisine and day of the week</small>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="chip-btn cuisine-btn active" data-cuisine="north">North Indian</button>
+                <button type="button" class="chip-btn cuisine-btn" data-cuisine="south">South Indian</button>
+              </div>
+            </div>
+
+            <div class="day-tabs">
+              <button type="button" class="day-btn" data-day="1">Mon</button>
+              <button type="button" class="day-btn" data-day="2">Tue</button>
+              <button type="button" class="day-btn" data-day="3">Wed</button>
+              <button type="button" class="day-btn" data-day="4">Thu</button>
+              <button type="button" class="day-btn" data-day="5">Fri</button>
+              <button type="button" class="day-btn" data-day="6">Sat</button>
+              <button type="button" class="day-btn" data-day="0">Sun</button>
+            </div>
+
+            <div class="menu-rows">
+              <div class="menu-row"><strong>Breakfast</strong><span id="m-breakfast">—</span></div>
+              <div class="menu-row"><strong>Lunch</strong><span id="m-lunch">—</span></div>
+              <div class="menu-row"><strong>Snacks</strong><span id="m-snacks">—</span></div>
+              <div class="menu-row"><strong>Dinner</strong><span id="m-dinner">—</span></div>
+            </div>
+
+            <!-- Live Meal Poll -->
+            <div class="poll-box">
+              <div class="poll-head">
+                <span>Aaj ka khana kaisa tha? · Live Poll</span>
+                <div class="poll-slots">
+                  <button type="button" class="poll-slot-btn" data-poll-slot="breakfast">Breakfast</button>
+                  <button type="button" class="poll-slot-btn" data-poll-slot="lunch">Lunch</button>
+                  <button type="button" class="poll-slot-btn" data-poll-slot="snacks">Snacks</button>
+                  <button type="button" class="poll-slot-btn" data-poll-slot="dinner">Dinner</button>
+                </div>
+              </div>
+              <div class="poll-actions">
+                <button type="button" class="poll-vote-btn" id="vote-up-btn">
+                  <span>👍 Mast tha</span>
+                  <span id="vote-up-count">0</span>
+                </button>
+                <button type="button" class="poll-vote-btn" id="vote-down-btn">
+                  <span>👎 Average</span>
+                  <span id="vote-down-count">0</span>
+                </button>
+              </div>
+              <div class="poll-bar-track">
+                <div class="poll-bar-fill" id="poll-bar-fill" style="width:85%;"></div>
+              </div>
+              <div class="poll-stat-text" id="poll-stat-text">85% Hit</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. MEAL PLANS & FEE ESTIMATOR ==================== -->
+    <section class="section" id="plans">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Meal plans · 2026–27</div>
+            <h2>Compare the<br>listed options.</h2>
+          </div>
+          <p class="lead">
+            Click any university mess plan below to calculate your full 2026–27 session budget—rates update dynamically via JavaScript.
+          </p>
+        </div>
+
+        <div class="plans-grid">
+          <div class="card">
+            <div class="plans-head">
+              <h3 style="margin:0;">Vegetarian mess · 2026–27</h3>
+              <span class="status-badge">2026–27 Official</span>
+            </div>
+            <div class="price-list" id="veg-plans-rows"></div>
+          </div>
+
+          <div class="card">
+            <div class="eyebrow" style="margin-bottom:6px;"><span class="eyebrow-dot"></span> Independent vendor</div>
+            <h3 style="margin:0 0 6px;">Non-vegetarian meals nearby.</h3>
+            <p style="margin:0;color:var(--muted);font-size:13.5px;">
+              LPU lists an independently operated non-vegetarian mess adjacent to campus, with payments made directly to the vendor.
+            </p>
+            <div class="nv-list" id="nonveg-plans-rows"></div>
+            <p style="margin:0;color:var(--muted);font-size:12.5px;">
+              LPU is a strictly vegetarian campus. The adjacent non-vegetarian dining facility is independently managed and subject to seat availability.
+            </p>
+          </div>
+        </div>
+
+        <!-- Budget Estimator Card -->
+        <div class="calc-card">
+          <div class="calc-top">
+            <div>
+              <h3 style="margin:0 0 4px;">Quick 2026–27 session budget estimator</h3>
+              <p style="margin:0;color:var(--muted);font-size:13px;">
+                Combine a listed mess plan with optional standard hostel accommodation (~10-month academic session).
+              </p>
+            </div>
+            <label class="edb-label">
+              <input type="checkbox" id="edb-check">
+              Apply Early Decision room benefit (−₹10,000 est.)
+            </label>
+          </div>
+
+          <div class="calc-grid">
+            <div class="field">
+              <label for="calc-mess">Selected mess plan</label>
+              <select id="calc-mess"></select>
+            </div>
+            <div class="field">
+              <label for="calc-room">Optional hostel room (2026–27)</label>
+              <select id="calc-room"></select>
+            </div>
+            <div class="est-box">
+              <div>
+                <small>Estimated session total</small>
+                <strong id="est-total">₹1,48,000</strong>
+                <span id="est-breakdown">~₹14,800/mo (10 mos)</span>
+              </div>
+              <button type="button" id="copy-est-btn" class="btn-pill ghost" style="min-height:34px;padding:0 12px;font-size:12px;">Copy summary</button>
+            </div>
+          </div>
+
+          <p style="margin:14px 0 0;color:var(--muted);font-size:12px;">
+            Rates are reproduced from LPU’s 2026–27 residence information for guidance. Confirm exact payable fees on your LPU Admission / UMS portal before booking.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CAMPUS FOOD SERVICES ==================== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Campus food services</div>
+            <h2>More options<br>across campus.</h2>
+          </div>
+          <p class="lead">
+            Beyond the hostel mess, LPU operates several student dining and support facilities across academic blocks and UniMall.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="card service-card">
+            <div class="quick-icon">🥐</div>
+            <h3>Packed breakfast</h3>
+            <p>Students with early morning labs, exams, or field visits can request a packed breakfast box through their hostel mess counter in advance.</p>
+          </div>
+          <div class="card service-card">
+            <div class="quick-icon">🥣</div>
+            <h3>Wellness &amp; fasting menus</h3>
+            <p>Soft meals (such as khichdi or curd rice) are listed for unwell students, alongside festival specials and dedicated fasting-day meal arrangements.</p>
+          </div>
+          <div class="card service-card">
+            <div class="quick-icon">🏬</div>
+            <h3>Food courts, kiosks &amp; pantry</h3>
+            <p>Over 200+ kiosks, UniMall dining courts, juice bars, a student food bank/pantry, and in-campus evening delivery operate within university gates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. STUDENT REVIEWS ==================== -->
+    <section class="section" id="reviews">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Student feedback</div>
+            <h2>Hostel mess<br>reviews &amp; ratings.</h2>
+          </div>
+          <p class="lead">
+            Powered by JavaScript &amp; <code>localStorage</code>. Share your honest hostel dining experience for incoming batchmates.
+          </p>
+        </div>
+
+        <div class="reviews-layout">
+          <div>
+            <div class="rating-summary">
+              <div class="rating-big">
+                <strong id="avg-rating-num">4.3</strong>
+                <div>
+                  <div class="rating-stars" id="avg-rating-stars">★★★★☆</div>
+                  <div id="total-reviews-count" style="font-size:12.5px;color:var(--muted);">Based on 4 student reviews</div>
+                </div>
+              </div>
+              <span class="status-badge">Verified Feed</span>
+            </div>
+            <div class="reviews-list" id="reviews-list"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 4px;">Write a mess review</h3>
+            <p style="margin:0 0 16px;color:var(--muted);font-size:13px;">
+              Saves instantly to browser storage and updates the live average immediately.
+            </p>
+
+            <form id="review-form">
+              <div class="field" style="margin-bottom:12px;">
+                <label for="rev-name">Your name</label>
+                <input type="text" id="rev-name" placeholder="e.g. Aryan Khan" required>
+              </div>
+
+              <div class="form-grid-2" style="margin-bottom:12px;">
+                <div class="field">
+                  <label for="rev-hostel">Hostel block</label>
+                  <select id="rev-hostel" required>
+                    <option value="BH-1">Boys Hostel BH-1</option>
+                    <option value="BH-2">Boys Hostel BH-2</option>
+                    <option value="BH-3">Boys Hostel BH-3</option>
+                    <option value="BH-4">Boys Hostel BH-4</option>
+                    <option value="BH-5">Boys Hostel BH-5</option>
+                    <option value="BH-6">Boys Hostel BH-6</option>
+                    <option value="GH-1">Girls Hostel GH-1</option>
+                    <option value="GH-2">Girls Hostel GH-2</option>
+                    <option value="GH-3">Girls Hostel GH-3</option>
+                    <option value="GH-4">Girls Hostel GH-4</option>
+                    <option value="Apartments">Studio Apartments</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="rev-plan">Mess plan / kitchen</label>
+                  <select id="rev-plan" required>
+                    <option value="Standard · 4 meals (North)">Standard · 4 meals (North Indian)</option>
+                    <option value="Standard · 3 meals">Standard · 3 meals</option>
+                    <option value="Standard · 2 meals">Standard · 2 meals</option>
+                    <option value="South Indian Mess">South Indian Mess</option>
+                    <option value="A la carte · 4 meals">A la carte · 4 meals</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom:12px;">
+                <label>Rating</label>
+                <div class="star-picker">
+                  <button type="button" class="star-btn lit" data-val="1">★</button>
+                  <button type="button" class="star-btn lit" data-val="2">★</button>
+                  <button type="button" class="star-btn lit" data-val="3">★</button>
+                  <button type="button" class="star-btn lit" data-val="4">★</button>
+                  <button type="button" class="star-btn lit" data-val="5">★</button>
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom:14px;">
+                <label for="rev-comment">Your review</label>
+                <textarea id="rev-comment" rows="3" placeholder="How is the food quality, hygiene, and timing in your hostel?" required></textarea>
+              </div>
+
+              <button type="submit" class="btn-pill" style="width:100%;">Submit review</button>
+              <div id="rev-msg" class="form-msg"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. FRESHER PACKING CHECKLIST ==================== -->
+    <section class="section" id="checklist">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Fresher toolkit · 2026–27</div>
+            <h2>Hostel packing &amp;<br>reporting checklist.</h2>
+          </div>
+          <p class="lead">
+            Tick items off as you pack—your progress stays saved on your browser. Share your summary on WhatsApp or save as a PDF before boarding.
+          </p>
+        </div>
+
+        <div class="checklist-progress-bar">
+          <div class="progress-wrap">
+            <div class="progress-head">
+              <span>Reporting readiness</span>
+              <span id="checklist-count-label">0 / 16 packed (0%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="checklist-fill"></div>
+            </div>
+          </div>
+          <div class="checklist-actions">
+            <button type="button" id="checklist-wa-btn" class="btn-pill">Share on WhatsApp ↗</button>
+            <button type="button" id="checklist-copy-btn" class="btn-pill ghost">Copy list</button>
+            <button type="button" id="checklist-print-btn" class="btn-pill ghost">Save PDF</button>
+            <button type="button" id="checklist-reset-btn" class="btn-pill ghost">Reset</button>
+          </div>
+        </div>
+
+        <div class="checklist-grid">
+          <div class="card">
+            <div class="check-card-head">
+              <h3>1. Reporting Documents (Block 32)</h3>
+              <span class="chip-mini">Must carry</span>
+            </div>
+            <div class="check-rows">
+              <label class="check-row"><input type="checkbox" data-check-id="doc1"><span>10th &amp; 12th Original Marksheets + 4 self-attested Xerox sets</span></label>
+              <label class="check-row"><input type="checkbox" data-check-id="doc2"><span>LPU Provisional Admission Letter &amp; Fee Payment Receipts</span></label>
+              <label class="check-row"><input type="checkbox" data-check-id="doc3"><span>Original Aadhaar Card + 6 passport-size photographs</span></label>
+              <label class="check-row"><input type="checkbox" data-check-id="doc4"><span>Anti-Ragging Affidavit, Character &amp; Medical Fitness Certificates</span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="check-card-head">
+              <h3>2. Hostel Room Essentials</h3>
+              <span class="chip-mini">BH / GH</span>
+            </div>
+            <div class="check-rows">
+              <label class="check-row"><input type="checkbox" data-check-id="rm1"><span>2 single bedsheets, pillow cover &amp; light quilt/blanket</span></label>
+              <label class="check-row"><input type="checkbox" data-check-id="rm2"><span>2 sturdy padlocks with spare keys (for almirah + room door)</span></label>
+              <label class="check-row"><input type="checkbox" data-check-id="rm3"><span>Surge-protected extension board &amp; multi-plug adapter</span></label>
+              <label class="check-row"><input type="checkbox" data-check-id="rm4"><span>Bucket, mug, cloth hangers &amp; laundry bag (available at Uni Mall too)</span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="check-card-head">
+              <h3>3. Day-1 UMS &amp; Hostel Setup</h3>
+              <span class="chip-mini">On arrival</span>
+            </div>
+            <div class="check-rows">
+              <label class="check-row"><input type="checkbox" data-check-id="ums1"><span>Install LPU Touch app &amp; verify UMS timetable + section</span></label>
+              <label class="check-row"><input type="checkbox" data-check-id="ums2"><span>Complete Hostel Warden check-in &amp; biometric punch registration</span></label>
+              <label class="check-row"><input type="checkbox" data-check-id="ums3"><span>Activate digital Mess Card &amp; confirm assigned dining hall</span></label>
+              <label class="check-row"><input type="checkbox" data-check-id="ums4"><span>Save Warden desk &amp; Uni Hospital (Block 6) 24×7 emergency numbers</span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="check-card-head">
+              <h3>4. Personal Care &amp; Academics</h3>
+              <span class="chip-mini">Daily use</span>
+            </div>
+            <div class="check-rows">
+              <label class="check-row"><input type="checkbox" data-check-id="pr1"><span>Basic first-aid kit, personal medicines &amp; ORS sachets</span></label>
+              <label class="check-row"><input type="checkbox" data-check-id="pr2"><span>Insulated water bottle &amp; umbrella (campus walks are 8–15 mins)</span></label>
+              <label class="check-row"><input type="checkbox" data-check-id="pr3"><span>Laptop, charger, earphones, notebooks &amp; lab coat (if engineering/pharma)</span></label>
+              <label class="check-row"><input type="checkbox" data-check-id="pr4"><span>1–2 sets of formal wear (required for MSB, Law, Placement &amp; presentations)</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="banned-banner">
+          <h3>⚠️ Strictly Banned in LPU Hostels — Do NOT Pack These!</h3>
+          <p>High-wattage heating appliances are confiscated at hostel gates. Hot/cold RO dispensers &amp; laundry/ironing shops operate inside every hostel.</p>
+          <div class="banned-pills">
+            <span class="banned-pill">✕ Electric Kettle</span>
+            <span class="banned-pill">✕ Clothes Iron / Press</span>
+            <span class="banned-pill">✕ Immersion Rod</span>
+            <span class="banned-pill">✕ Induction / Heater</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 11. FAQs & ASK A QUESTION ==================== -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Frequently asked questions</div>
+            <h2>Before choosing<br>a meal plan.</h2>
+          </div>
+          <p class="lead">
+            Key details to review before locking in your hostel dining preference, plus answered student doubts.
+          </p>
+        </div>
+
+        <div class="filter-row">
+          <button type="button" class="chip-btn active" data-faq-filter="all">All questions</button>
+          <button type="button" class="chip-btn" data-faq-filter="food">Dining &amp; menu</button>
+          <button type="button" class="chip-btn" data-faq-filter="fees">Fees &amp; plans</button>
+          <button type="button" class="chip-btn" data-faq-filter="rules">Hostel policy</button>
+        </div>
+
+        <div class="faq-grid" id="faq-grid">
+          <details class="faq-item" data-cat="food" open>
+            <summary>Is the hostel mess strictly vegetarian?</summary>
+            <p>Yes. All dining halls inside LPU hostels and campus food courts serve strictly vegetarian food. A non-vegetarian mess is listed adjacent to campus through an independent vendor.</p>
+          </details>
+
+          <details class="faq-item" data-cat="rules">
+            <summary>Is taking a university mess plan compulsory?</summary>
+            <p>No, taking a mess plan is optional during hostel booking. However, most first-year students opt for a 3-meal or 4-meal plan for convenience and fixed daily timings.</p>
+          </details>
+
+          <details class="faq-item" data-cat="food">
+            <summary>Where can I check the live daily menu?</summary>
+            <p>You can view the live menu on the LPU Touch mobile app, your hostel mess notice board, or right here in our Weekly Menu Explorer above.</p>
+          </details>
+
+          <details class="faq-item" data-cat="fees">
+            <summary>Is the a la carte or South Indian mess in every hostel?</summary>
+            <p>Standard North Indian mess halls are available across all hostels, while South Indian and A la carte counters operate in designated hostels (such as BH-1/BH-5 and GH blocks).</p>
+          </details>
+
+          <details class="faq-item" data-cat="fees">
+            <summary>How long does one session mess fee cover?</summary>
+            <p>A standard academic session fee covers approximately 10 months (both Odd and Even semesters, excluding summer vacation breaks).</p>
+          </details>
+
+          <details class="faq-item" data-cat="rules">
+            <summary>Can I upgrade from 2 or 3 meals to 4 meals later?</summary>
+            <p>Yes, UMS allows students to upgrade their mess plan (for example from 2 or 3 meals to 4 meals or A la carte) by paying the pro-rata fee difference.</p>
+          </details>
+        </div>
+
+        <!-- Ask a Doubt Form -->
+        <div class="doubt-grid" style="margin-top:44px;">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Have a doubt?</div>
+            <h2 style="font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:8px 0 10px;">
+              Ask a campus or hostel question.
+            </h2>
+            <p style="color:var(--muted);font-size:14.5px;">
+              Questions submitted here are saved to <code>localStorage</code> and can be answered from the Admin Dashboard. Resolved replies automatically appear in the FAQ list above!
+            </p>
+          </div>
+
+          <div class="card">
+            <form id="query-form">
+              <div class="form-grid-2" style="margin-bottom:12px;">
+                <div class="field">
+                  <label for="q-name">Your name</label>
+                  <input type="text" id="q-name" placeholder="Name &amp; course" required>
+                </div>
+                <div class="field">
+                  <label for="q-contact">Email or WhatsApp</label>
+                  <input type="text" id="q-contact" placeholder="you@example.com" required>
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom:12px;">
+                <label for="q-topic">Topic</label>
+                <select id="q-topic">
+                  <option value="Mess Plan">Mess Plan</option>
+                  <option value="Hostel Room">Hostel Room</option>
+                  <option value="Arrival / Transit">Arrival / Transit</option>
+                  <option value="Dietary / Special">Dietary / Special</option>
+                </select>
+              </div>
+
+              <div class="field" style="margin-bottom:14px;">
+                <label for="q-text">Question</label>
+                <textarea id="q-text" rows="3" placeholder="Type your question…" required></textarea>
+              </div>
+
+              <button type="submit" class="btn-pill">Send question</button>
+              <div id="q-msg" class="form-msg"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Official Links Strip -->
+        <div class="official-strip">
+          <div>
+            <strong style="display:block;font-size:16px;">Official LPU resources</strong>
+            <span style="color:var(--muted);font-size:13px;">Fees, plans, and service hours can change each semester. Always verify current details on LPU’s official pages.</span>
+          </div>
+          <div class="official-links">
+            <a href="https://www.lpu.in/student-services/residence.php" target="_blank" rel="noreferrer" class="btn-pill ghost">Hostel, mess plans &amp; fees ↗</a>
+            <a href="https://www.lpu.in/SUSTAINABLE/sdg2/student-food-insecurity-hunger.php" target="_blank" rel="noreferrer" class="btn-pill ghost">Sample menu &amp; timings ↗</a>
+            <a href="https://www.lpu.in/contact-us/" target="_blank" rel="noreferrer" class="btn-pill ghost">LPU address &amp; contact ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 12. FOOTER ==================== -->
+  <footer>
+    <div class="wrap footer-inner">
+      <span>LPU Campus Guide · HTML, CSS &amp; JavaScript Edition (2026–27)</span>
+      <div>
+        <a href="admin.html" style="font-weight:700;text-decoration:none;">Admin Dashboard</a>
+        <span> · </span>
+        <a href="#top" style="font-weight:700;text-decoration:none;">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 13. FLOATING "ASK LPU BUDDY" CHATBOT ==================== -->
+  <button type="button" class="buddy-fab" id="buddy-fab" aria-expanded="false">
+    <span class="buddy-fab-dot"></span>
+    Ask LPU Buddy
+  </button>
+
+  <div class="buddy-panel" id="buddy-panel" role="dialog" aria-label="Ask LPU Buddy Campus Assistant">
+    <div class="buddy-head">
+      <div>
+        <strong>LPU Buddy · Smart Guide</strong>
+        <small>Pure JS Assistant · Hinglish &amp; English</small>
+      </div>
+      <button type="button" class="buddy-close" id="buddy-close" aria-label="Close chat">×</button>
+    </div>
+
+    <div class="buddy-messages" id="buddy-messages">
+      <div class="buddy-msg bot">
+        Namaste! 👋 Main <strong>LPU Buddy</strong> hoon. Aap mujhse mess menu, Block directions, 2026–27 fees, ya hostel rules Hinglish/English me pooch sakte ho!
+      </div>
+    </div>
+
+    <div class="buddy-chips">
+      <button type="button" class="buddy-chip" data-ask="Aaj dinner me kya hai?">Aaj dinner me kya hai?</button>
+      <button type="button" class="buddy-chip" data-ask="Block 34 kahan hai?">Block 34 kahan hai?</button>
+      <button type="button" class="buddy-chip" data-ask="4-Seater AC + 3 Meal fee?">4-Seater AC + 3 Meal fee?</button>
+      <button type="button" class="buddy-chip" data-ask="Banned items?">Banned items?</button>
+      <button type="button" class="buddy-chip" data-ask="Phagwara Jn route">Phagwara Jn route</button>
+    </div>
+
+    <form class="buddy-form" id="buddy-form">
+      <input type="text" id="buddy-input" placeholder="Ask e.g. Block 32, fees, menu…">
+      <button type="submit" class="btn-pill" style="min-height:36px;padding:0 14px;">Ask</button>
+    </form>
+  </div>
+
+  <!-- JavaScript Files (Data first, then App Logic) -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
