@@ -141,11 +141,11 @@
       <p>Select cuisine and day to check the menu:</p>
 
       <div class="search-row">
-        <select id="cuisine-select">
+        <select id="cuisine-select" onchange="showMenu()">
           <option value="north">North Indian</option>
           <option value="south">South Indian</option>
         </select>
-        <select id="day-select">
+        <select id="day-select" onchange="showMenu()">
           <option value="mon">Monday</option>
           <option value="tue">Tuesday</option>
           <option value="wed">Wednesday</option>
@@ -183,7 +183,7 @@
 
       <div class="form-row">
         <label for="mess-plan">Choose Mess Plan:</label>
-        <select id="mess-plan">
+        <select id="mess-plan" onchange="calculateTotal()">
           <option value="45000">Standard 4 Meals (Rs. 45,000)</option>
           <option value="41400">Standard 3 Meals (Rs. 41,400)</option>
           <option value="37800">Standard 2 Meals (Rs. 37,800)</option>
@@ -194,7 +194,7 @@
 
       <div class="form-row">
         <label for="room-type">Choose Hostel Room:</label>
-        <select id="room-type">
+        <select id="room-type" onchange="calculateTotal()">
           <option value="0">Mess Only - No Room (Rs. 0)</option>
           <option value="93000">4-Seater Air-Cooled (Rs. 93,000)</option>
           <option value="103000" selected>4-Seater AC Room (Rs. 1,03,000)</option>
@@ -208,7 +208,7 @@
 
       <div class="form-row">
         <label>
-          <input type="checkbox" id="early-discount"> Apply Early Decision Discount (- Rs. 10,000 on room)
+          <input type="checkbox" id="early-discount" onchange="calculateTotal()"> Apply Early Decision Discount (- Rs. 10,000 on room)
         </label>
       </div>
 
