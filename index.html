@@ -3,397 +3,299 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LPU Campus Guide (2026–27)</title>
+  <title>LPU Campus Guide - Student Project</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
 
-  <!-- 1. NAVBAR -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#top" class="logo">
-        <span class="logo-box">LPU</span>
-        <div>
-          <strong>Campus Guide</strong>
-          <small>Hostels · Dining · Directions</small>
-        </div>
-      </a>
-
-      <nav class="nav-links">
-        <a href="#map">Map</a>
-        <a href="#blocks">Blocks</a>
-        <a href="#mess">Dining</a>
-        <a href="#menu">Menu</a>
-        <a href="#fees">Fees</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#faq">FAQs</a>
-        <button type="button" id="theme-btn" class="btn-outline" onclick="toggleDarkMode()">🌙 Dark Mode</button>
-      </nav>
-    </div>
+  <!-- Header & Navigation -->
+  <header>
+    <h1>LPU Campus Guide (2026–27)</h1>
+    <p>A Simple Guide for Campus Blocks, Hostel Mess, Fees &amp; Directions</p>
+    <nav>
+      <a href="#map">Map</a>
+      <a href="#blocks">Blocks</a>
+      <a href="#mess">Mess Timings</a>
+      <a href="#menu">Weekly Menu</a>
+      <a href="#fees">Fee Calculator</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQs</a>
+      <button type="button" onclick="toggleDarkMode()">Dark Mode</button>
+    </nav>
   </header>
 
-  <main>
-    <!-- 2. HERO SECTION -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="tag">LPU Student Information · 2026–27</p>
-          <h1>Your guide to LPU.<br>Campus, hostels and dining.</h1>
-          <p class="subtitle">
-            Plan your arrival on NH-44, check live hostel mess hours, view weekly menus, calculate 2026–27 hostel + mess fees, and read student reviews.
-          </p>
-          <div class="hero-buttons">
-            <a href="#mess" class="btn">Explore Dining</a>
-            <a href="#fees" class="btn-outline">Fee Calculator</a>
-            <a href="#reviews" class="btn-outline">Student Reviews</a>
-          </div>
-        </div>
+  <div class="container">
 
-        <!-- Live Mess Status Box -->
-        <div class="hero-box">
-          <div class="status-card">
-            <span id="mess-status-badge" class="badge">Checking time...</span>
-            <h2 id="mess-status-title">Hostel Mess</h2>
-            <p id="mess-status-sub">Loading schedule...</p>
-          </div>
-          <p class="hero-box-caption">
-            <strong>Lovely Professional University</strong><br>
-            Phagwara, Punjab (NH-44)
-          </p>
-        </div>
+    <!-- Welcome & Live Mess Status -->
+    <div class="box welcome-box">
+      <h2>Welcome to Lovely Professional University</h2>
+      <p>
+        This website helps new LPU students find campus blocks, check hostel mess timings, view weekly food menus, and estimate hostel + mess fees for 2026–27.
+      </p>
+      <div class="status-box">
+        <strong>Live Mess Status: </strong>
+        <span id="mess-status">Checking current time...</span>
       </div>
-    </section>
-
-    <!-- 3. CAMPUS LOCATION & MAP -->
-    <section id="map" class="section">
-      <div class="container">
-        <p class="tag">Campus Location</p>
-        <h2>Find your way to LPU</h2>
-        <div class="two-col">
-          <div class="card">
-            <h3>Official Address</h3>
-            <p>
-              Lovely Professional University<br>
-              Jalandhar–Delhi G.T. Road (NH-44)<br>
-              Phagwara, Punjab 144411, India
-            </p>
-            <button type="button" class="btn-outline" onclick="copyAddress()">Copy Address</button>
-            <span id="copy-msg" class="msg"></span>
-
-            <hr class="divider">
-
-            <h3>Arrival Hub Distances</h3>
-            <div class="tab-buttons">
-              <button type="button" class="btn-small" onclick="showHub('pgw')">Phagwara Jn</button>
-              <button type="button" class="btn-small" onclick="showHub('jrc')">Jalandhar Cantt</button>
-              <button type="button" class="btn-small" onclick="showHub('juc')">Jalandhar City</button>
-              <button type="button" class="btn-small" onclick="showHub('air')">Airports</button>
-            </div>
-            <div class="info-box">
-              <strong id="hub-dist">~7 km · 12–15 min</strong>
-              <p id="hub-note">Direct autos and cabs available outside Phagwara Railway Station to LPU Main Gate.</p>
-            </div>
-          </div>
-
-          <div class="card map-card">
-            <iframe
-              title="LPU Google Map"
-              loading="lazy"
-              src="https://maps.google.com/maps?q=Lovely%20Professional%20University,%20Phagwara,%20Punjab&t=&z=14&ie=UTF8&iwloc=&output=embed">
-            </iframe>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. CAMPUS BLOCK FINDER -->
-    <section id="blocks" class="section bg-light">
-      <div class="container">
-        <p class="tag">Campus Navigation</p>
-        <h2>Find Any Block, Mall or Hostel</h2>
-
-        <div class="filter-bar">
-          <input type="text" id="block-search" placeholder="Search e.g. Block 34, CSE, Uni Mall, Hospital, BH-1..." onkeyup="filterBlocks()">
-          <select id="block-category" onchange="filterBlocks()">
-            <option value="all">All Zones</option>
-            <option value="Academic">Academic</option>
-            <option value="Hostels">Hostels</option>
-            <option value="Admin">Admission / Admin</option>
-            <option value="Food & Retail">Mall &amp; Food</option>
-            <option value="Medical">Hospital</option>
-            <option value="Landmarks">Arenas &amp; Sports</option>
-          </select>
-        </div>
-
-        <div id="blocks-container" class="three-col"></div>
-      </div>
-    </section>
-
-    <!-- 5. MESS TIMINGS -->
-    <section id="mess" class="section">
-      <div class="container">
-        <p class="tag">Hostel Dining</p>
-        <h2>Daily Mess Timings</h2>
-        <div class="four-col">
-          <div class="card">
-            <h3>Breakfast</h3>
-            <p class="time">7:15 – 9:30 AM</p>
-            <p>Parantha, idli/poha, stuffed toast, curd, tea &amp; milk</p>
-          </div>
-          <div class="card">
-            <h3>Lunch</h3>
-            <p class="time">11:15 AM – 3:00 PM</p>
-            <p>Rajmah/dal, seasonal subzi, raita, rice &amp; hot chapati</p>
-          </div>
-          <div class="card">
-            <h3>Tea &amp; Snacks</h3>
-            <p class="time">5:00 – 6:00 PM</p>
-            <p>Masala tea or coffee with rotating hot evening snacks</p>
-          </div>
-          <div class="card">
-            <h3>Dinner</h3>
-            <p class="time">7:00 – 9:00 PM</p>
-            <p>Dal, paneer/seasonal veg, chapati, rice, salad &amp; dessert</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. WEEKLY MENU EXPLORER -->
-    <section id="menu" class="section bg-light">
-      <div class="container">
-        <p class="tag">Weekly Menu</p>
-        <h2>Sample Weekly Mess Menu</h2>
-
-        <div class="card">
-          <div class="filter-bar">
-            <select id="menu-cuisine" onchange="updateMenu()">
-              <option value="north">North Indian Menu</option>
-              <option value="south">South Indian Menu</option>
-            </select>
-            <select id="menu-day" onchange="updateMenu()">
-              <option value="1">Monday</option>
-              <option value="2">Tuesday</option>
-              <option value="3">Wednesday</option>
-              <option value="4">Thursday</option>
-              <option value="5">Friday</option>
-              <option value="6">Saturday</option>
-              <option value="0">Sunday</option>
-            </select>
-          </div>
-
-          <table class="menu-table">
-            <tr>
-              <th>Breakfast</th>
-              <td id="menu-bf">—</td>
-            </tr>
-            <tr>
-              <th>Lunch</th>
-              <td id="menu-lu">—</td>
-            </tr>
-            <tr>
-              <th>Tea &amp; Snacks</th>
-              <td id="menu-sn">—</td>
-            </tr>
-            <tr>
-              <th>Dinner</th>
-              <td id="menu-dn">—</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. MEAL PLANS & FEE CALCULATOR -->
-    <section id="fees" class="section">
-      <div class="container">
-        <p class="tag">Meal Plans · 2026–27</p>
-        <h2>Plans &amp; Session Fee Calculator</h2>
-
-        <div class="two-col">
-          <div class="card">
-            <h3>Vegetarian Mess Plans (2026–27)</h3>
-            <ul class="plan-list">
-              <li><span>Standard · 4 Meals (BF, Lunch, Snacks, Dinner)</span><strong>₹45,000</strong></li>
-              <li><span>Standard · 3 Meals (BF, Lunch, Dinner)</span><strong>₹41,400</strong></li>
-              <li><span>Standard · 2 Meals (Any 2 meals)</span><strong>₹37,800</strong></li>
-              <li><span>A la carte · 4 Meals (Choice of dishes)</span><strong>₹52,200</strong></li>
-            </ul>
-            <p class="note">Note: Non-veg vendor plans are available outside campus (₹55,000 – ₹75,000 / year).</p>
-          </div>
-
-          <div class="card">
-            <h3>2026–27 Budget Estimator</h3>
-            <div class="form-group">
-              <label for="calc-mess">Select Mess Plan:</label>
-              <select id="calc-mess" onchange="calculateFee()">
-                <option value="45000">Standard · 4 Meals (₹45,000)</option>
-                <option value="41400">Standard · 3 Meals (₹41,400)</option>
-                <option value="37800">Standard · 2 Meals (₹37,800)</option>
-                <option value="52200">A la carte · 4 Meals (₹52,200)</option>
-                <option value="0">No Mess / Self-Managed (₹0)</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="calc-room">Select Hostel Room:</label>
-              <select id="calc-room" onchange="calculateFee()">
-                <option value="0">Mess Only (₹0)</option>
-                <option value="93000">4-Seater Air-Cooled (₹93,000)</option>
-                <option value="103000" selected>4-Seater AC Room (₹1,03,000)</option>
-                <option value="108000">3-Seater Air-Cooled (₹1,08,000)</option>
-                <option value="123000">3-Seater AC Room (₹1,23,000)</option>
-                <option value="143000">2-Seater AC Room (₹1,43,000)</option>
-                <option value="163000">1-Seater AC Room (₹1,63,000)</option>
-                <option value="110000">4-Seater AC Apartment (₹1,10,000)</option>
-              </select>
-            </div>
-
-            <div class="form-group checkbox-row">
-              <input type="checkbox" id="calc-edb" onchange="calculateFee()">
-              <label for="calc-edb">Apply Early Decision Benefit (−₹10,000 on room)</label>
-            </div>
-
-            <div class="total-box">
-              <small>Estimated Session Total (10 Months)</small>
-              <h2 id="total-fee">₹1,48,000</h2>
-              <p id="monthly-fee">Approx. ₹14,800 / month</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. HOSTEL PACKING CHECKLIST & BANNED ITEMS -->
-    <section class="section bg-light">
-      <div class="container">
-        <p class="tag">Fresher Toolkit</p>
-        <h2>Packing Checklist &amp; Hostel Rules</h2>
-
-        <div class="two-col">
-          <div class="card">
-            <h3>Must-Carry Checklist (<span id="pack-count">0 / 6</span>)</h3>
-            <label class="check-item"><input type="checkbox" class="pack-box" onchange="updateChecklist()"> 10th &amp; 12th Marksheets + Aadhaar + 6 Photos</label>
-            <label class="check-item"><input type="checkbox" class="pack-box" onchange="updateChecklist()"> LPU Admission Letter &amp; Fee Receipts</label>
-            <label class="check-item"><input type="checkbox" class="pack-box" onchange="updateChecklist()"> 2 Bedsheets, Pillow Cover &amp; Blanket</label>
-            <label class="check-item"><input type="checkbox" class="pack-box" onchange="updateChecklist()"> 2 Padlocks &amp; Extension Board</label>
-            <label class="check-item"><input type="checkbox" class="pack-box" onchange="updateChecklist()"> Install LPU Touch App &amp; Check UMS</label>
-            <label class="check-item"><input type="checkbox" class="pack-box" onchange="updateChecklist()"> Basic Medicines, Water Bottle &amp; Umbrella</label>
-          </div>
-
-          <div class="card banned-card">
-            <h3>⚠️ Strictly Banned in Hostels</h3>
-            <p>Do NOT bring high-wattage heating appliances—they are not allowed inside hostel rooms:</p>
-            <ul>
-              <li>✕ Electric Kettle</li>
-              <li>✕ Clothes Iron / Press</li>
-              <li>✕ Immersion Water Rod</li>
-              <li>✕ Induction Cooktop / Room Heater</li>
-            </ul>
-            <p class="note">Hot/cold RO water dispensers and laundry/ironing shops are available inside hostels.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. STUDENT REVIEWS -->
-    <section id="reviews" class="section">
-      <div class="container">
-        <p class="tag">Student Feedback</p>
-        <h2>Hostel Mess Reviews</h2>
-
-        <div class="two-col">
-          <div id="reviews-list"></div>
-
-          <div class="card">
-            <h3>Write a Review</h3>
-            <form id="review-form" onsubmit="addReview(event)">
-              <div class="form-group">
-                <label for="rev-name">Your Name:</label>
-                <input type="text" id="rev-name" placeholder="e.g. Aryan Khan" required>
-              </div>
-              <div class="form-group">
-                <label for="rev-hostel">Hostel Block:</label>
-                <select id="rev-hostel">
-                  <option value="BH-1">Boys Hostel BH-1</option>
-                  <option value="BH-5">Boys Hostel BH-5</option>
-                  <option value="GH-2">Girls Hostel GH-2</option>
-                  <option value="GH-3">Girls Hostel GH-3</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="rev-rating">Rating (1 to 5):</label>
-                <select id="rev-rating">
-                  <option value="5">★★★★★ (5/5)</option>
-                  <option value="4" selected>★★★★☆ (4/5)</option>
-                  <option value="3">★★★☆☆ (3/5)</option>
-                  <option value="2">★★☆☆☆ (2/5)</option>
-                  <option value="1">★☆☆☆☆ (1/5)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="rev-comment">Review:</label>
-                <textarea id="rev-comment" rows="3" placeholder="Share your experience..." required></textarea>
-              </div>
-              <button type="submit" class="btn">Submit Review</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. FAQS -->
-    <section id="faq" class="section bg-light">
-      <div class="container">
-        <p class="tag">Frequently Asked Questions</p>
-        <h2>Common Doubts</h2>
-
-        <div class="faq-list">
-          <details class="faq-box" open>
-            <summary>Is the hostel mess strictly vegetarian?</summary>
-            <p>Yes. All dining halls inside LPU hostels and campus food courts serve strictly vegetarian food.</p>
-          </details>
-          <details class="faq-box">
-            <summary>Is taking a university mess plan compulsory?</summary>
-            <p>No, taking a mess plan is optional, though most first-year students opt for a 3-meal or 4-meal plan.</p>
-          </details>
-          <details class="faq-box">
-            <summary>How long does one session mess fee cover?</summary>
-            <p>A standard academic session fee covers approximately 10 months (both Odd and Even semesters).</p>
-          </details>
-          <details class="faq-box">
-            <summary>Can I upgrade from 2 or 3 meals to 4 meals later?</summary>
-            <p>Yes, UMS allows upgrading your mess plan by paying the difference amount.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 11. FOOTER -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <p>LPU Campus Guide · Built with Basic HTML, CSS &amp; JavaScript</p>
-      <a href="#top">Back to top ↑</a>
     </div>
-  </footer>
 
-  <!-- 12. SIMPLE FLOATING LPU BUDDY CHATBOX -->
-  <button type="button" class="chat-fab" onclick="toggleChat()">💬 Ask LPU Buddy</button>
+    <!-- 1. Campus Location & Map -->
+    <div class="box" id="map">
+      <h2>1. Campus Location &amp; Arrival Distance</h2>
+      <p>
+        <strong>Address:</strong> Lovely Professional University, Jalandhar–Delhi G.T. Road (NH-44), Phagwara, Punjab 144411
+      </p>
 
-  <div id="chat-box" class="chat-box">
-    <div class="chat-header">
-      <strong>LPU Buddy</strong>
-      <button type="button" class="chat-close" onclick="toggleChat()">×</button>
+      <table>
+        <tr>
+          <th>Nearest Station / Airport</th>
+          <th>Distance</th>
+          <th>Approx. Time</th>
+        </tr>
+        <tr>
+          <td>Phagwara Railway Station</td>
+          <td>7 km</td>
+          <td>12–15 mins (Auto / Cab)</td>
+        </tr>
+        <tr>
+          <td>Jalandhar Cantt</td>
+          <td>14 km</td>
+          <td>20–25 mins (Bus / Auto)</td>
+        </tr>
+        <tr>
+          <td>Jalandhar City</td>
+          <td>20 km</td>
+          <td>30–35 mins (Bus / Cab)</td>
+        </tr>
+        <tr>
+          <td>Amritsar / Chandigarh Airport</td>
+          <td>110 km / 145 km</td>
+          <td>2 to 3 hours via NH-44</td>
+        </tr>
+      </table>
+
+      <br>
+      <iframe
+        title="LPU Location Map"
+        width="100%"
+        height="300"
+        src="https://maps.google.com/maps?q=Lovely%20Professional%20University,%20Phagwara,%20Punjab&t=&z=14&ie=UTF8&iwloc=&output=embed">
+      </iframe>
     </div>
-    <div id="chat-messages" class="chat-messages">
-      <div class="bot-msg">Namaste! Ask me about <b>menu</b>, <b>Block 34</b>, <b>fees</b>, or <b>banned items</b>.</div>
+
+    <!-- 2. Campus Block Finder -->
+    <div class="box" id="blocks">
+      <h2>2. Campus Block Finder</h2>
+      <p>Type a block number, department, or hostel name to search:</p>
+
+      <div class="search-row">
+        <input type="text" id="search-input" placeholder="Search e.g. Block 34, CSE, Mall, Hospital, BH-1..." onkeyup="searchBlocks()">
+        <select id="zone-select" onchange="searchBlocks()">
+          <option value="all">All Zones</option>
+          <option value="Academic">Academic</option>
+          <option value="Hostels">Hostels</option>
+          <option value="Admin">Admin</option>
+          <option value="Facility">Mall / Hospital / Sports</option>
+        </select>
+      </div>
+
+      <div id="block-results" class="blocks-list"></div>
     </div>
-    <form class="chat-form" onsubmit="sendChat(event)">
-      <input type="text" id="chat-input" placeholder="Type a question...">
-      <button type="submit" class="btn-small">Send</button>
-    </form>
+
+    <!-- 3. Daily Mess Timings -->
+    <div class="box" id="mess">
+      <h2>3. Daily Hostel Mess Timings</h2>
+      <table>
+        <tr>
+          <th>Meal</th>
+          <th>Timing</th>
+          <th>Common Items</th>
+        </tr>
+        <tr>
+          <td>Breakfast</td>
+          <td>7:15 AM – 9:30 AM</td>
+          <td>Parantha, idli/poha, toast, curd, tea &amp; milk</td>
+        </tr>
+        <tr>
+          <td>Lunch</td>
+          <td>11:15 AM – 3:00 PM</td>
+          <td>Rajmah/dal, seasonal sabzi, raita, rice &amp; chapati</td>
+        </tr>
+        <tr>
+          <td>Tea &amp; Snacks</td>
+          <td>5:00 PM – 6:00 PM</td>
+          <td>Tea or coffee with samosa/pakora/snacks</td>
+        </tr>
+        <tr>
+          <td>Dinner</td>
+          <td>7:00 PM – 9:00 PM</td>
+          <td>Dal, paneer/veg, chapati, rice, salad &amp; sweet</td>
+        </tr>
+      </table>
+      <p class="small-note">* LPU campus dining halls serve 100% vegetarian food.</p>
+    </div>
+
+    <!-- 4. Weekly Menu Viewer -->
+    <div class="box" id="menu">
+      <h2>4. Weekly Mess Menu</h2>
+      <p>Select cuisine and day to check the menu:</p>
+
+      <div class="search-row">
+        <select id="cuisine-select">
+          <option value="north">North Indian</option>
+          <option value="south">South Indian</option>
+        </select>
+        <select id="day-select">
+          <option value="mon">Monday</option>
+          <option value="tue">Tuesday</option>
+          <option value="wed">Wednesday</option>
+          <option value="thu">Thursday</option>
+          <option value="fri">Friday</option>
+          <option value="sat">Saturday</option>
+          <option value="sun">Sunday</option>
+        </select>
+        <button type="button" onclick="showMenu()">Show Menu</button>
+      </div>
+
+      <table>
+        <tr>
+          <th>Breakfast</th>
+          <td id="m-bf">-</td>
+        </tr>
+        <tr>
+          <th>Lunch</th>
+          <td id="m-lu">-</td>
+        </tr>
+        <tr>
+          <th>Evening Snacks</th>
+          <td id="m-sn">-</td>
+        </tr>
+        <tr>
+          <th>Dinner</th>
+          <td id="m-dn">-</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 5. 2026-27 Fee Calculator -->
+    <div class="box" id="fees">
+      <h2>5. Hostel &amp; Mess Fee Calculator (2026–27)</h2>
+
+      <div class="form-row">
+        <label for="mess-plan">Choose Mess Plan:</label>
+        <select id="mess-plan">
+          <option value="45000">Standard 4 Meals (Rs. 45,000)</option>
+          <option value="41400">Standard 3 Meals (Rs. 41,400)</option>
+          <option value="37800">Standard 2 Meals (Rs. 37,800)</option>
+          <option value="52200">A la carte 4 Meals (Rs. 52,200)</option>
+          <option value="0">No Mess Plan (Rs. 0)</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="room-type">Choose Hostel Room:</label>
+        <select id="room-type">
+          <option value="0">Mess Only - No Room (Rs. 0)</option>
+          <option value="93000">4-Seater Air-Cooled (Rs. 93,000)</option>
+          <option value="103000" selected>4-Seater AC Room (Rs. 1,03,000)</option>
+          <option value="108000">3-Seater Air-Cooled (Rs. 1,08,000)</option>
+          <option value="123000">3-Seater AC Room (Rs. 1,23,000)</option>
+          <option value="143000">2-Seater AC Room (Rs. 1,43,000)</option>
+          <option value="163000">1-Seater AC Room (Rs. 1,63,000)</option>
+          <option value="110000">4-Seater AC Apartment (Rs. 1,10,000)</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>
+          <input type="checkbox" id="early-discount"> Apply Early Decision Discount (- Rs. 10,000 on room)
+        </label>
+      </div>
+
+      <button type="button" onclick="calculateTotal()">Calculate Total Fee</button>
+
+      <div class="result-box">
+        <p id="fee-result">Estimated Total: Rs. 148000 (Approx. Rs. 14800 / month)</p>
+      </div>
+    </div>
+
+    <!-- 6. Hostel Packing Checklist & Banned Items -->
+    <div class="box" id="checklist">
+      <h2>6. Fresher Packing Checklist &amp; Rules</h2>
+
+      <p><strong>Items Packed: <span id="pack-progress">0 / 5</span></strong></p>
+      <ul class="checklist-ul">
+        <li><label><input type="checkbox" class="item-check" onclick="countItems()"> 10th &amp; 12th Marksheets, Aadhaar Card &amp; 6 Photos</label></li>
+        <li><label><input type="checkbox" class="item-check" onclick="countItems()"> LPU Admission Letter &amp; Fee Receipts</label></li>
+        <li><label><input type="checkbox" class="item-check" onclick="countItems()"> 2 Bedsheets, Pillow Cover &amp; Blanket</label></li>
+        <li><label><input type="checkbox" class="item-check" onclick="countItems()"> 2 Padlocks &amp; Extension Board</label></li>
+        <li><label><input type="checkbox" class="item-check" onclick="countItems()"> Water Bottle, Umbrella &amp; Basic Medicines</label></li>
+      </ul>
+
+      <div class="warning-box">
+        <strong>Strictly Banned in LPU Hostels:</strong> Electric Kettle, Clothes Iron/Press, Immersion Rod, Induction Cooktop &amp; Room Heater.
+      </div>
+    </div>
+
+    <!-- 7. Student Mess Reviews -->
+    <div class="box" id="reviews">
+      <h2>7. Student Mess Reviews</h2>
+
+      <div id="reviews-container"></div>
+
+      <hr>
+      <h3>Add Your Review</h3>
+      <div class="form-row">
+        <label for="rev-name">Name:</label>
+        <input type="text" id="rev-name" placeholder="Enter your name">
+      </div>
+      <div class="form-row">
+        <label for="rev-hostel">Hostel:</label>
+        <select id="rev-hostel">
+          <option value="BH-1">BH-1</option>
+          <option value="BH-5">BH-5</option>
+          <option value="GH-2">GH-2</option>
+          <option value="GH-3">GH-3</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="rev-text">Comment:</label>
+        <textarea id="rev-text" rows="3" placeholder="Write about food quality..."></textarea>
+      </div>
+      <button type="button" onclick="addReview()">Post Review</button>
+    </div>
+
+    <!-- 8. Frequently Asked Questions -->
+    <div class="box" id="faq">
+      <h2>8. Frequently Asked Questions (FAQs)</h2>
+
+      <details open>
+        <summary>Is the hostel mess strictly vegetarian?</summary>
+        <p>Yes, all dining halls inside LPU hostels serve strictly vegetarian food.</p>
+      </details>
+
+      <details>
+        <summary>Is taking a mess plan compulsory?</summary>
+        <p>No, it is optional, though most first-year students take a 3-meal or 4-meal plan.</p>
+      </details>
+
+      <details>
+        <summary>Can I upgrade my mess plan later?</summary>
+        <p>Yes, you can upgrade from 2 or 3 meals to 4 meals through UMS by paying the difference.</p>
+      </details>
+
+      <details>
+        <summary>How many months does one session fee cover?</summary>
+        <p>One academic session covers about 10 months (both semesters).</p>
+      </details>
+    </div>
+
   </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>LPU Campus Guide | Made using Basic HTML, CSS &amp; JavaScript | <a href="#top">Back to Top</a></p>
+  </footer>
 
   <script src="script.js"></script>
 </body>

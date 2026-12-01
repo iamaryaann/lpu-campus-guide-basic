@@ -1,45 +1,20 @@
-# LPU Campus Guide — Basic HTML, CSS & JS Viva Guide
+# LPU Campus Guide — Fresher Viva Presentation Guide
 
-This project is built using **only basic HTML5, basic CSS3, and basic JavaScript** (just 3 code files: `index.html`, `style.css`, `script.js`) so every team member can explain the full code easily in a viva.
-
----
-
-## 1. Files in This Project
-
-| File | Purpose |
-| :--- | :--- |
-| `index.html` | Page structure (Navbar, Hero, Map, Block Finder, Mess Timings, Weekly Menu, Fee Calculator, Packing Checklist, Reviews, FAQs, Chatbox). |
-| `style.css` | Styling using simple colors, Flexbox, Grid, Dark Mode (`body.dark-mode`), and a mobile `@media` query. |
-| `script.js` | Basic JavaScript functions (`if/else`, `for` loops, arrays, objects, `document.getElementById()`, `document.createElement()`). |
+This website is built using **only basic HTML, basic CSS, and basic JavaScript** (3 files: `index.html`, `style.css`, `script.js`) so every team member can easily explain the project in a viva.
 
 ---
 
-## 2. Suggested Team Division (For 3–4 Members)
+## 1. Project Files
 
-- **Member 1 — HTML Structure (`index.html`)**
-  - Explain semantic tags: `<header>`, `<nav>`, `<main>`, `<section>`, `<table>`, `<form>`, `<details>/<summary>`, `<footer>`.
-  - Explain how `<iframe>` embeds Google Maps and how `onclick` / `onchange` / `onsubmit` call JavaScript functions.
-- **Member 2 — CSS Styling & Layout (`style.css`)**
-  - Explain **Flexbox** (`.navbar`, `.nav-links`) and **CSS Grid** (`.two-col`, `.three-col`, `.four-col`).
-  - Explain **Responsive Design** using `@media (max-width: 768px)` and **Dark Mode** using `body.dark-mode`.
-- **Member 3 — Time, Search, Menu & Fee Calculator (`script.js` §1–6)**
-  - Explain `updateMessStatus()` using `new Date().getHours()` and `if / else if`.
-  - Explain `filterBlocks()` using a `for` loop and `.includes()` to search the `blocks` array.
-  - Explain `calculateFee()` adding Mess Fee + Room Fee and subtracting ₹10,000 if the checkbox is checked.
-- **Member 4 — Checklist, Reviews & Chatbot (`script.js` §7–9)**
-  - Explain `updateChecklist()` counting checked checkboxes with a `for` loop.
-  - Explain `addReview(event)` using `event.preventDefault()` and `document.createElement()` to add a new review card dynamically.
-  - Explain `sendChat(event)` matching keywords (`"menu"`, `"34"`, `"fee"`, `"ban"`) with `if / else if`.
+1. `index.html` — Page layout with headings, tables, forms, checkboxes, Google Map iframe, and buttons.
+2. `style.css` — Basic colors (LPU orange `#f37021` & dark `#222222`), borders, tables, Flexbox for cards, and simple Dark Mode (`body.dark`).
+3. `script.js` — Basic JavaScript using `var`, arrays, objects, `for` loops, `if/else`, `document.getElementById()`, and `document.createElement()`.
 
 ---
 
-## 3. Common Viva Questions & Easy Answers
+## 2. Team Role Division (3–4 Members)
 
-1. **Q: Why did you use `event.preventDefault()` in `addReview` and `sendChat`?**
-   - **A:** By default, submitting an HTML `<form>` reloads the page. `event.preventDefault()` stops the reload so JavaScript can update the page immediately.
-2. **Q: Difference between `innerHTML` and `textContent`?**
-   - **A:** `innerHTML` parses HTML tags, while `textContent` inserts plain text safely (so user comments in reviews/chat cannot inject HTML tags).
-3. **Q: How does Dark Mode work?**
-   - **A:** `toggleDarkMode()` runs `document.body.classList.toggle("dark-mode")`, and CSS rules under `body.dark-mode` change the background and text colors.
-4. **Q: How does the Block Search work?**
-   - **A:** On every keystroke (`onkeyup`), `filterBlocks()` loops through the `blocks` array with a `for` loop, checks `.includes(searchText)` and the selected category, and builds the matching cards.
+- **Member 1 (`index.html`):** Explain HTML tags (`<header>`, `<nav>`, `<table>`, `<select>`, `<input>`, `<details>`, `<iframe>`, `<footer>`) and button `onclick` events.
+- **Member 2 (`style.css`):** Explain box model (`margin`, `padding`, `border`), `display: flex`, `table` styling, `@media (max-width: 650px)`, and Dark Mode (`body.dark`).
+- **Member 3 (`script.js` §1–5):** Explain `toggleDarkMode()`, `checkMessTime()` (using `new Date()`), `searchBlocks()` (array + `for` loop), `showMenu()`, and `calculateTotal()`.
+- **Member 4 (`script.js` §6–7):** Explain `countItems()` (counting checked boxes with a `for` loop) and `addReview()` (validating with `alert()` and creating review cards with `document.createElement()`).
